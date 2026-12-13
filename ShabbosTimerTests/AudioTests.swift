@@ -10,6 +10,7 @@ final class AudioTests: XCTestCase {
         let preview = Preview()
         try preview.play()
         XCTAssertTrue(preview.isPlaying)
+        XCTAssertEqual(AVAudioSession.sharedInstance().category, .playback)
         preview.stop()
         XCTAssertFalse(preview.isPlaying)
     }
