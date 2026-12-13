@@ -53,6 +53,17 @@ struct WeeklyView: View {
                     if let text = model.message { Text(text) }
                     if model.refreshFailed { Text("Background refresh unavailable. Check Settings.") }
                     let active = model.weeks.filter { $0.completeAt > now }
+                    if let next = active.flatMap(\.times).first(where: { $0 > now }) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Next reminder").font(.headline)
+                            Text(label(next, day: true) + " · " + label(next))
+                                .font(.title3.bold()).foregroundStyle(gold)
+                            if let end = model.coveredThrough(now: now) {
+                                Text("Scheduled through " + label(end, day: true)).font(.subheadline)
+                            }
+                        }
+                    }
+                    if active.count == 1 { Text("Waiting for next week’s times.") }
                     ForEach(Array(active.enumerated()), id: \.element.candles) { index, week in
                         Text(index == 0 ? "This week" : "Next week")
                             .font(.title2.bold()).accessibilityAddTraits(.isHeader)
@@ -96,6 +107,13 @@ struct WeeklyView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("The piano clip lasts 30 seconds. The system alarm may repeat until stopped, even in Silent mode or Focus.")
+        }
+        .task(id: model.weeks.first?.completeAt) {
+            guard demoDate == nil, let end = model.weeks.first?.completeAt else { return }
+            do {
+                try await Task.sleep(for: .seconds(max(0, end.timeIntervalSinceNow)))
+                await model.refresh()
+            } catch { return }
         }
         .onDisappear { preview.stop() }
     }

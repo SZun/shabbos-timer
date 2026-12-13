@@ -3,6 +3,7 @@ import SwiftUI
 @main struct ShabbosTimerApp: App {
     @Environment(\.scenePhase) private var phase
     @State private var model: Reminders
+    @State private var requested = false
     private var demoDate: Date?
 
     init() {
@@ -36,7 +37,15 @@ import SwiftUI
         WindowGroup {
             WeeklyView(model: model, demoDate: demoDate)
                 .task(id: phase) {
-                    if phase == .active && demoDate == nil { await model.refresh() }
+                    guard phase == .active, demoDate == nil else { return }
+                    #if DEBUG
+                    if !requested && !model.enabled && ProcessInfo.processInfo.arguments.contains("-enableAlarms") {
+                        requested = true
+                        Task { await model.toggle() }
+                        return
+                    }
+                    #endif
+                    await model.refresh()
                 }
         }
         .backgroundTask(.appRefresh(Reminders.taskID)) {

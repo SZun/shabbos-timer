@@ -53,3 +53,17 @@ extension CalendarTests {
         XCTAssertEqual(try cache.read(now: start.addingTimeInterval(30)), [weeks[1]])
     }
 }
+
+extension CalendarTests {
+    func testMissingFridayCannotBeCalledNextWeek() throws {
+        let data = Self.page.replacingOccurrences(of: "December 25, 2026", with: "January 1, 2027")
+            .replacingOccurrences(of: "December 26, 2026", with: "January 2, 2027")
+        let weeks = try Source.parse(data)
+        let now = weeks[0].candles.addingTimeInterval(-86400)
+        let cache = WeekCache(url: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+        try cache.merge(weeks, now: now)
+        XCTAssertEqual(try cache.read(now: now), [weeks[0]])
+        XCTAssertThrowsError(try cache.merge([weeks[1]], now: now))
+        XCTAssertEqual(try cache.read(now: now), [weeks[0]])
+    }
+}

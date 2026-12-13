@@ -41,3 +41,28 @@ extension SchedulerTests {
         XCTAssertTrue(model.confirmed.isEmpty)
     }
 }
+
+extension SchedulerTests {
+    @MainActor func testFailureDoesNotRemoveUnrelatedAlarm() async throws {
+        let week = try XCTUnwrap(Source.parse(CalendarTests.page).first)
+        let id = week.id(for: 1)
+        var pending = [week.id(for: 0): week.times[0].addingTimeInterval(60),
+                       id: week.times[1].addingTimeInterval(60)]
+        let store = AlarmStore(read: { pending }, cancel: { pending[$0] = nil },
+                               add: { _,_ in throw CancellationError() })
+        _ = await store.sync([week], now: week.candles.addingTimeInterval(-3600))
+        XCTAssertNotNil(pending[id])
+    }
+}
+
+extension SchedulerTests {
+    @MainActor func testFailedDisableReadsBackRemainingIDs() {
+        let one = UUID(), two = UUID()
+        var saved = [one: Date(), two: Date()]
+        let store = AlarmStore(read: { saved }, cancel: { id in
+            if saved.count == 1 { throw CancellationError() }
+            saved[id] = nil
+        }, add: { _,_ in })
+        XCTAssertEqual(store.disable()?.count, 1)
+    }
+}

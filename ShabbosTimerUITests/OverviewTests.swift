@@ -9,6 +9,8 @@ final class OverviewTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Monday, April 14"].exists)
         XCTAssertTrue(app.staticTexts["Needs attention"].exists)
         XCTAssertTrue(app.staticTexts["Next week"].exists)
+        XCTAssertTrue(app.staticTexts["Next reminder"].exists)
+        XCTAssertTrue(app.staticTexts["Scheduled through Friday, April 11"].exists)
         XCTAssertTrue(app.buttons["Test Sound"].exists)
     }
 }

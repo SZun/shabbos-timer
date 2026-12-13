@@ -60,6 +60,24 @@ import Observation
             try BGTaskScheduler.shared.submit(request)
             refreshFailed = false
         } catch { refreshFailed = true }
+        #if DEBUG
+        let report = ["authorized: \(AlarmManager.shared.authorizationState)",
+                      "enabled: \(enabled), stale: \(stale), refreshFailed: \(refreshFailed)",
+                      "confirmed: \(confirmed.values.sorted())"].joined(separator: "\n")
+        try? report.write(to: URL.documentsDirectory.appendingPathComponent("alarm-check.txt"),
+                          atomically: true, encoding: .utf8)
+        #endif
+    }
+
+    func coveredThrough(now: Date) -> Date? {
+        var last: Date?
+        for week in weeks {
+            for (i, date) in week.times.enumerated() where date > now {
+                guard confirmed[week.id(for: i)] == date else { return last }
+                last = date
+            }
+        }
+        return last
     }
 
     func toggle() async {
@@ -67,10 +85,12 @@ import Observation
         message = nil
         do {
             if enabled {
-                for id in try SystemAlarm.store.read().keys {
-                    try SystemAlarm.store.cancel(id)
+                let after = SystemAlarm.store.disable()
+                confirmed = after ?? [:]
+                guard after?.isEmpty == true else {
+                    message = "Couldn’t confirm all alarms are off. Check Settings."
+                    return
                 }
-                confirmed = try SystemAlarm.store.read()
                 enabled = false
             } else {
                 guard try await AlarmManager.shared.requestAuthorization() == .authorized else {
