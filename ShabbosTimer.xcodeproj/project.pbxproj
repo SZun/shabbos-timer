@@ -7,9 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		49A94C8C12609AAC8C6FAC51 /* Source.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2433E4D6B656FB7811FB836C /* Source.swift */; };
 		6014248FDF5686E469DDF4B2 /* ShabbosTimerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ECB36AC5147E36C57F498CA /* ShabbosTimerApp.swift */; };
 		7BD8864F9E31F4250658D95D /* SystemAlarmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F1DC4BEEF28139E8F90DB6 /* SystemAlarmTests.swift */; };
 		930AE2FE38DF9488E47DEE52 /* SystemAlarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 688A1AC8A383356B2381FC51 /* SystemAlarm.swift */; };
+		A9D39BCA93A117AE6E83DE73 /* CalendarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDBEACE0B9E4DB4BC990539 /* CalendarTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -31,18 +33,29 @@
 
 /* Begin PBXFileReference section */
 		14CE675494BB610540E54100 /* ShabbosTimer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShabbosTimer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2433E4D6B656FB7811FB836C /* Source.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source.swift; sourceTree = "<group>"; };
 		688A1AC8A383356B2381FC51 /* SystemAlarm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAlarm.swift; sourceTree = "<group>"; };
 		80CA14E66CD6FD4DC9C51DF4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		82216F0D9810EB078CBF84FE /* ShabbosTimerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShabbosTimerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		96F1DC4BEEF28139E8F90DB6 /* SystemAlarmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAlarmTests.swift; sourceTree = "<group>"; };
 		9ECB36AC5147E36C57F498CA /* ShabbosTimerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShabbosTimerApp.swift; sourceTree = "<group>"; };
+		9FDBEACE0B9E4DB4BC990539 /* CalendarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarTests.swift; sourceTree = "<group>"; };
 		FA49F34450802E0B7F0EA289 /* ShabbosTimerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShabbosTimerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		165D3E51D04ADF82E4B5ED29 /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				2433E4D6B656FB7811FB836C /* Source.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
 		58175A20E967C05B8C0C0211 /* ShabbosTimerTests */ = {
 			isa = PBXGroup;
 			children = (
+				9FDBEACE0B9E4DB4BC990539 /* CalendarTests.swift */,
 				96F1DC4BEEF28139E8F90DB6 /* SystemAlarmTests.swift */,
 			);
 			path = ShabbosTimerTests;
@@ -82,6 +95,7 @@
 				80CA14E66CD6FD4DC9C51DF4 /* Info.plist */,
 				9ECB36AC5147E36C57F498CA /* ShabbosTimerApp.swift */,
 				99B0E13D7E020C5952E96934 /* Alarms */,
+				165D3E51D04ADF82E4B5ED29 /* Calendar */,
 			);
 			path = ShabbosTimer;
 			sourceTree = "<group>";
@@ -196,6 +210,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A9D39BCA93A117AE6E83DE73 /* CalendarTests.swift in Sources */,
 				7BD8864F9E31F4250658D95D /* SystemAlarmTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -205,6 +220,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6014248FDF5686E469DDF4B2 /* ShabbosTimerApp.swift in Sources */,
+				49A94C8C12609AAC8C6FAC51 /* Source.swift in Sources */,
 				930AE2FE38DF9488E47DEE52 /* SystemAlarm.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -1,0 +1,38 @@
+import XCTest
+@testable import ShabbosTimer
+
+final class CalendarTests: XCTestCase {
+    let page = """
+    <h2>Highland Park, IL 60035</h2>
+    Friday, December 18, 2026 Tevet 8, 5787 <b>Light Candles at 4:01 PM</b>
+    Saturday, December 19, 2026 Tevet 9, 5787 Shabbat Ends 5:08 PM
+    Friday, December 25, 2026 Light Candles at 4:05 PM
+    Saturday, December 26, 2026 Shabbat Ends 5:12 PM
+    """
+    func testTwoWeeks() throws {
+        let weeks = try Source.parse(page)
+        XCTAssertEqual(weeks.count, 2)
+        XCTAssertEqual(weeks.flatMap(\.times).map { ISO8601DateFormatter().string(from: $0) },
+                       ["2026-12-18T21:51:00Z", "2026-12-19T23:09:00Z",
+                        "2026-12-25T21:55:00Z", "2026-12-26T23:13:00Z"])
+    }
+}
+
+extension CalendarTests {
+    func testHolidayChain() throws {
+        let april = """
+        Highland Park, IL 60035
+        Friday, April 11, 2025 Light Candles at 7:00 PM
+        Saturday, April 12, 2025 Light Holiday Candles after 8:02 PM
+        Sunday, April 13, 2025 Light Holiday Candles after 8:04 PM
+        Monday, April 14, 2025 Holiday Ends 8:05 PM
+        """
+        let week = try XCTUnwrap(Source.parse(april).first)
+        XCTAssertEqual(ISO8601DateFormatter().string(from: week.times[1]), "2025-04-15T01:06:00Z")
+        XCTAssertThrowsError(try Source.parse(String(april.split(separator: "Monday").first!)))
+    }
+    func testChallengeAndWrongLocation() {
+        XCTAssertThrowsError(try Source.parse("Just a moment..."))
+        XCTAssertThrowsError(try Source.parse(page.replacingOccurrences(of: "60035", with: "60036")))
+    }
+}
