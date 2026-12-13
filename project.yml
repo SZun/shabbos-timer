@@ -1,0 +1,41 @@
+name: ShabbosTimer
+settings:
+  SWIFT_VERSION: "6.0"
+  IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+  TARGETED_DEVICE_FAMILY: "1"
+  GENERATE_INFOPLIST_FILE: YES
+  PRODUCT_BUNDLE_IDENTIFIER: family.shabbostimer.$(PRODUCT_NAME)
+targets:
+  ShabbosTimer:
+    type: application
+    platform: iOS
+    sources: [ShabbosTimer]
+    info:
+      path: ShabbosTimer/Info.plist
+      properties:
+        CFBundleDisplayName: Shabbos Timer
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSAlarmKitUsageDescription: Schedule your Friday and end-of-Shabbos reminders, even in Silent mode or Focus.
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [family.shabbostimer.refresh]
+  ShabbosTimerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [ShabbosTimerTests]
+    dependencies:
+      - target: ShabbosTimer
+  ShabbosTimerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [ShabbosTimerUITests]
+    dependencies:
+      - target: ShabbosTimer
+schemes:
+  ShabbosTimer:
+    build:
+      targets:
+        ShabbosTimer: all
+    test:
+      targets: [ShabbosTimerTests, ShabbosTimerUITests]

@@ -1,0 +1,485 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6014248FDF5686E469DDF4B2 /* ShabbosTimerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ECB36AC5147E36C57F498CA /* ShabbosTimerApp.swift */; };
+		7BD8864F9E31F4250658D95D /* SystemAlarmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F1DC4BEEF28139E8F90DB6 /* SystemAlarmTests.swift */; };
+		930AE2FE38DF9488E47DEE52 /* SystemAlarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 688A1AC8A383356B2381FC51 /* SystemAlarm.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		68E9A9C8B1AEDC18693E05CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BF28162DB7C7DC68D94BF036 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 009C9AF849B88C3CED81D083;
+			remoteInfo = ShabbosTimer;
+		};
+		F456669A0E587779D36C7849 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BF28162DB7C7DC68D94BF036 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 009C9AF849B88C3CED81D083;
+			remoteInfo = ShabbosTimer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		14CE675494BB610540E54100 /* ShabbosTimer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShabbosTimer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		688A1AC8A383356B2381FC51 /* SystemAlarm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAlarm.swift; sourceTree = "<group>"; };
+		80CA14E66CD6FD4DC9C51DF4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		82216F0D9810EB078CBF84FE /* ShabbosTimerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShabbosTimerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		96F1DC4BEEF28139E8F90DB6 /* SystemAlarmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAlarmTests.swift; sourceTree = "<group>"; };
+		9ECB36AC5147E36C57F498CA /* ShabbosTimerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShabbosTimerApp.swift; sourceTree = "<group>"; };
+		FA49F34450802E0B7F0EA289 /* ShabbosTimerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShabbosTimerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		58175A20E967C05B8C0C0211 /* ShabbosTimerTests */ = {
+			isa = PBXGroup;
+			children = (
+				96F1DC4BEEF28139E8F90DB6 /* SystemAlarmTests.swift */,
+			);
+			path = ShabbosTimerTests;
+			sourceTree = "<group>";
+		};
+		58892F21EFEA719950C5BF8E = {
+			isa = PBXGroup;
+			children = (
+				99F4425198087477B0CB1026 /* ShabbosTimer */,
+				58175A20E967C05B8C0C0211 /* ShabbosTimerTests */,
+				C640BBB8C9FBDF5E77C2E00E /* ShabbosTimerUITests */,
+				65AFC1F6CE102711631E0E3C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		65AFC1F6CE102711631E0E3C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				14CE675494BB610540E54100 /* ShabbosTimer.app */,
+				FA49F34450802E0B7F0EA289 /* ShabbosTimerTests.xctest */,
+				82216F0D9810EB078CBF84FE /* ShabbosTimerUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		99B0E13D7E020C5952E96934 /* Alarms */ = {
+			isa = PBXGroup;
+			children = (
+				688A1AC8A383356B2381FC51 /* SystemAlarm.swift */,
+			);
+			path = Alarms;
+			sourceTree = "<group>";
+		};
+		99F4425198087477B0CB1026 /* ShabbosTimer */ = {
+			isa = PBXGroup;
+			children = (
+				80CA14E66CD6FD4DC9C51DF4 /* Info.plist */,
+				9ECB36AC5147E36C57F498CA /* ShabbosTimerApp.swift */,
+				99B0E13D7E020C5952E96934 /* Alarms */,
+			);
+			path = ShabbosTimer;
+			sourceTree = "<group>";
+		};
+		C640BBB8C9FBDF5E77C2E00E /* ShabbosTimerUITests */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ShabbosTimerUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		009C9AF849B88C3CED81D083 /* ShabbosTimer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 538E60AC7889B0F6ED00C247 /* Build configuration list for PBXNativeTarget "ShabbosTimer" */;
+			buildPhases = (
+				E539DB9BC658AA2D546CD760 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShabbosTimer;
+			packageProductDependencies = (
+			);
+			productName = ShabbosTimer;
+			productReference = 14CE675494BB610540E54100 /* ShabbosTimer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		2D5C7AFF08CEBB36185142C9 /* ShabbosTimerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07D9CF204822B87822DA70E3 /* Build configuration list for PBXNativeTarget "ShabbosTimerUITests" */;
+			buildPhases = (
+				B41BAC1DA93CC0EFCCED4C6D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				32C67900D3BE8FB0D7864B15 /* PBXTargetDependency */,
+			);
+			name = ShabbosTimerUITests;
+			packageProductDependencies = (
+			);
+			productName = ShabbosTimerUITests;
+			productReference = 82216F0D9810EB078CBF84FE /* ShabbosTimerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		49A68B23F25330272B7F0EE1 /* ShabbosTimerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7827BC795B3A73DCAC0A23A7 /* Build configuration list for PBXNativeTarget "ShabbosTimerTests" */;
+			buildPhases = (
+				C50230DA6280E91C4A98F9E2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				86EBDD98455F9B247F9A0ED3 /* PBXTargetDependency */,
+			);
+			name = ShabbosTimerTests;
+			packageProductDependencies = (
+			);
+			productName = ShabbosTimerTests;
+			productReference = FA49F34450802E0B7F0EA289 /* ShabbosTimerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BF28162DB7C7DC68D94BF036 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					2D5C7AFF08CEBB36185142C9 = {
+						TestTargetID = 009C9AF849B88C3CED81D083;
+					};
+				};
+			};
+			buildConfigurationList = C9C77B803165F7CEB0DFFCBA /* Build configuration list for PBXProject "ShabbosTimer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 58892F21EFEA719950C5BF8E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 65AFC1F6CE102711631E0E3C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				009C9AF849B88C3CED81D083 /* ShabbosTimer */,
+				49A68B23F25330272B7F0EE1 /* ShabbosTimerTests */,
+				2D5C7AFF08CEBB36185142C9 /* ShabbosTimerUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B41BAC1DA93CC0EFCCED4C6D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C50230DA6280E91C4A98F9E2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7BD8864F9E31F4250658D95D /* SystemAlarmTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E539DB9BC658AA2D546CD760 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6014248FDF5686E469DDF4B2 /* ShabbosTimerApp.swift in Sources */,
+				930AE2FE38DF9488E47DEE52 /* SystemAlarm.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		32C67900D3BE8FB0D7864B15 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 009C9AF849B88C3CED81D083 /* ShabbosTimer */;
+			targetProxy = F456669A0E587779D36C7849 /* PBXContainerItemProxy */;
+		};
+		86EBDD98455F9B247F9A0ED3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 009C9AF849B88C3CED81D083 /* ShabbosTimer */;
+			targetProxy = 68E9A9C8B1AEDC18693E05CC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		15363C1B7CFCF8A318BDF18D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = ShabbosTimer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		27C527C3D94484F38F711B13 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ShabbosTimer;
+			};
+			name = Release;
+		};
+		427B774151B31305800AE70F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "family.shabbostimer.$(PRODUCT_NAME)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		618CE4AED1D1017B73EF32CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "family.shabbostimer.$(PRODUCT_NAME)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7509E87C9237585A3FAF10E2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = ShabbosTimer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		97F8FD165A2C0E1C7301BA56 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShabbosTimer.app/ShabbosTimer";
+			};
+			name = Debug;
+		};
+		A8254BB595DC332F42F51555 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShabbosTimer.app/ShabbosTimer";
+			};
+			name = Release;
+		};
+		F25450487B30AC4D76965B42 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ShabbosTimer;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		07D9CF204822B87822DA70E3 /* Build configuration list for PBXNativeTarget "ShabbosTimerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F25450487B30AC4D76965B42 /* Debug */,
+				27C527C3D94484F38F711B13 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		538E60AC7889B0F6ED00C247 /* Build configuration list for PBXNativeTarget "ShabbosTimer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				15363C1B7CFCF8A318BDF18D /* Debug */,
+				7509E87C9237585A3FAF10E2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7827BC795B3A73DCAC0A23A7 /* Build configuration list for PBXNativeTarget "ShabbosTimerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				97F8FD165A2C0E1C7301BA56 /* Debug */,
+				A8254BB595DC332F42F51555 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C9C77B803165F7CEB0DFFCBA /* Build configuration list for PBXProject "ShabbosTimer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				618CE4AED1D1017B73EF32CC /* Debug */,
+				427B774151B31305800AE70F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BF28162DB7C7DC68D94BF036 /* Project object */;
+}
