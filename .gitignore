@@ -4,3 +4,6 @@
 xcuserdata/
 *.xcuserstate
 .DS_Store
+
+# Original licensed recording stays local. The app bundles its edited WAV.
+/assets/audio/shalom-aleichem-445179.mp3
