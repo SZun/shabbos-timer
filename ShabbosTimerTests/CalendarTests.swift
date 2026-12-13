@@ -2,7 +2,7 @@ import XCTest
 @testable import ShabbosTimer
 
 final class CalendarTests: XCTestCase {
-    let page = """
+    static let page = """
     <h2>Highland Park, IL 60035</h2>
     Friday, December 18, 2026 Tevet 8, 5787 <b>Light Candles at 4:01 PM</b>
     Saturday, December 19, 2026 Tevet 9, 5787 Shabbat Ends 5:08 PM
@@ -10,7 +10,7 @@ final class CalendarTests: XCTestCase {
     Saturday, December 26, 2026 Shabbat Ends 5:12 PM
     """
     func testTwoWeeks() throws {
-        let weeks = try Source.parse(page)
+        let weeks = try Source.parse(Self.page)
         XCTAssertEqual(weeks.count, 2)
         XCTAssertEqual(weeks.flatMap(\.times).map { ISO8601DateFormatter().string(from: $0) },
                        ["2026-12-18T21:51:00Z", "2026-12-19T23:09:00Z",
@@ -33,13 +33,13 @@ extension CalendarTests {
     }
     func testChallengeAndWrongLocation() {
         XCTAssertThrowsError(try Source.parse("Just a moment..."))
-        XCTAssertThrowsError(try Source.parse(page.replacingOccurrences(of: "60035", with: "60036")))
+        XCTAssertThrowsError(try Source.parse(Self.page.replacingOccurrences(of: "60035", with: "60036")))
     }
 }
 
 extension CalendarTests {
     func testRollAfterEndingPlaybackAndRetainOffline() throws {
-        let weeks = try Source.parse(page)
+        let weeks = try Source.parse(Self.page)
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let clock = weeks[0].candles.addingTimeInterval(-3600)
         let cache = WeekCache(url: url)
