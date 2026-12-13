@@ -33,8 +33,21 @@ extension Week {
     var completeAt: Date { times[1].addingTimeInterval(30) }
 
     static func refresh(_ weeks: [Week], now: Date) -> Date {
-        let retry = now.addingTimeInterval(6 * 3600)
-        guard let first = weeks.first else { return retry }
-        return weeks.count >= 2 ? first.completeAt : min(first.completeAt, retry)
+        if weeks.count >= 2 { return weeks[0].completeAt }
+        let calendar = Source.calendar
+        let weekday = calendar.component(.weekday, from: now)
+        var retry = now.addingTimeInterval(6 * 3600)
+        // Without a schedule we cannot assume Saturday's alarm has passed.
+        // Plan a morning retry even before the more urgent network-failure policy.
+        if weeks.isEmpty && weekday == 7 && calendar.component(.hour, from: now) < 12 {
+            return now.addingTimeInterval(3600)
+        }
+        if weekday == 7 || weekday == 1,
+           let sunday = calendar.date(byAdding: .day, value: weekday == 7 ? 1 : 0, to: now),
+           let morning = calendar.date(bySettingHour: 8, minute: 0, second: 0, of: sunday),
+           morning > now {
+            retry = morning
+        }
+        return min(weeks.first?.completeAt ?? retry, retry)
     }
 }

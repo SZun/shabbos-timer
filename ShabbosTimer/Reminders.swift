@@ -12,6 +12,7 @@ import Observation
     var stale = false
     var busy = false
     var refreshFailed = false
+    var nextRefresh: Date?
     var enabled = false
     var message: String?
     private let live: Bool
@@ -64,7 +65,9 @@ import Observation
         }
         let request = BGAppRefreshTaskRequest(identifier: Self.taskID)
         let next = Week.refresh(weeks, now: now)
-        request.earliestBeginDate = stale || (enabled && missing) ? min(next, now.addingTimeInterval(3600)) : next
+        let urgent = (stale && weeks.count != 1) || (enabled && missing)
+        nextRefresh = urgent ? min(next, now.addingTimeInterval(3600)) : next
+        request.earliestBeginDate = nextRefresh
         do {
             try BGTaskScheduler.shared.submit(request)
             refreshFailed = false
@@ -72,6 +75,7 @@ import Observation
         #if DEBUG
         let report = ["authorized: \(AlarmManager.shared.authorizationState)",
                       "enabled: \(enabled), stale: \(stale), refreshFailed: \(refreshFailed)",
+                      "refresh requested: \(String(describing: nextRefresh))",
                       "confirmed: \(confirmed.values.sorted())"].joined(separator: "\n")
         try? report.write(to: URL.documentsDirectory.appendingPathComponent("alarm-check.txt"),
                           atomically: true, encoding: .utf8)

@@ -10,3 +10,9 @@ The installed bundle’s piano file matched the processed audio byte for byte. I
 - Verify on a locked phone with Silent mode and Focus active. Measure the audible start and end, wait a further minute for looping and record any intervention. Repeat with the app closed, after reboot and first unlock, and offline.
 - Verify a new week appears without a foreground launch. Check cached coverage when the website is unavailable and repeat on the second phone if applicable.
 - Unattended stopping, background renewal, nearby-room volume and maintenance-free installation remain unverified. Do not rely on the trial as the only reminder.
+
+## Follow-up on the trusted iPhone
+
+The updated signed build installed and launched. AlarmKit reported authorized, enabled, four confirmed alarms and a successful refresh submission for December 19 at 5:09:30 p.m. Chicago time. The confirmed reminders were December 18 at 3:51 p.m., December 19 at 5:09 p.m., December 25 at 3:55 p.m. and December 26 at 5:13 p.m. All 15 simulator tests passed and Release built successfully. The playback category was verified in a test. Audible playback with the physical silent switch on and unattended rollover still need observation.
+
+Shabbat times provided by Chabad.org/ShabbatTimes

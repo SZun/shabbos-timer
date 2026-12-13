@@ -108,8 +108,8 @@ struct WeeklyView: View {
         } message: {
             Text("The piano clip lasts 30 seconds. The system alarm may repeat until stopped, even in Silent mode or Focus.")
         }
-        .task(id: model.weeks.first?.completeAt) {
-            guard demoDate == nil, let end = model.weeks.first?.completeAt else { return }
+        .task(id: model.nextRefresh) {
+            guard demoDate == nil, let end = model.nextRefresh else { return }
             do {
                 try await Task.sleep(for: .seconds(max(0, end.timeIntervalSinceNow)))
                 await model.refresh()

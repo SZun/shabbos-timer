@@ -67,3 +67,22 @@ extension CalendarTests {
         XCTAssertEqual(try cache.read(now: now), [weeks[0]])
     }
 }
+
+extension CalendarTests {
+    func testRetrySundayMorningWhenPageHasOnlyNextWeekend() throws {
+        let weeks = try Source.parse(Self.page)
+        let saturday = weeks[0].completeAt
+        let sunday = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-12-20T14:00:00Z"))
+        XCTAssertEqual(Week.refresh([weeks[1]], now: saturday), sunday)
+        XCTAssertEqual(Week.refresh([], now: saturday), sunday)
+        XCTAssertGreaterThan(Week.refresh([weeks[1]], now: sunday), sunday)
+    }
+}
+
+extension CalendarTests {
+    func testEmptySaturdayMorningCacheRetriesBeforeEvening() throws {
+        let morning = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-12-19T15:00:00Z"))
+        let model = Week.refresh([], now: morning)
+        XCTAssertLessThanOrEqual(model, morning.addingTimeInterval(6 * 3600))
+    }
+}
