@@ -7,12 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		01DAF2D095797F4D73205CA0 /* OverviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4DE43C19714775C4B135D7 /* OverviewTests.swift */; };
+		16202915A36C70E38C36C4B5 /* WeeklyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA35CD591579ACD31721E6D /* WeeklyView.swift */; };
 		25520FD1D8D610657051A1FC /* Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC42E9D046DA1B47385EA1D3 /* Preview.swift */; };
 		3DB2815C8D8C56E3852C4CFC /* AudioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A77C4C95631D2FBEB8A9107 /* AudioTests.swift */; };
 		49A94C8C12609AAC8C6FAC51 /* Source.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2433E4D6B656FB7811FB836C /* Source.swift */; };
 		4A4307D8D218F965042C1FA1 /* WeekCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9DC07B8F06FCFEFE20D1767 /* WeekCache.swift */; };
 		5572ACFD8118B86D33534744 /* SchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04DDA032EC57D739078839E7 /* SchedulerTests.swift */; };
 		6014248FDF5686E469DDF4B2 /* ShabbosTimerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ECB36AC5147E36C57F498CA /* ShabbosTimerApp.swift */; };
+		6434186FCF6A17AE37EE0627 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA787B132657481E67B55E7 /* Reminders.swift */; };
 		7BD8864F9E31F4250658D95D /* SystemAlarmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F1DC4BEEF28139E8F90DB6 /* SystemAlarmTests.swift */; };
 		930AE2FE38DF9488E47DEE52 /* SystemAlarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 688A1AC8A383356B2381FC51 /* SystemAlarm.swift */; };
 		A9D39BCA93A117AE6E83DE73 /* CalendarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDBEACE0B9E4DB4BC990539 /* CalendarTests.swift */; };
@@ -39,6 +42,7 @@
 
 /* Begin PBXFileReference section */
 		04DDA032EC57D739078839E7 /* SchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulerTests.swift; sourceTree = "<group>"; };
+		0BA787B132657481E67B55E7 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
 		14CE675494BB610540E54100 /* ShabbosTimer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShabbosTimer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2433E4D6B656FB7811FB836C /* Source.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source.swift; sourceTree = "<group>"; };
 		3A77C4C95631D2FBEB8A9107 /* AudioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioTests.swift; sourceTree = "<group>"; };
@@ -52,6 +56,8 @@
 		B9DC07B8F06FCFEFE20D1767 /* WeekCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekCache.swift; sourceTree = "<group>"; };
 		BC42E9D046DA1B47385EA1D3 /* Preview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preview.swift; sourceTree = "<group>"; };
 		D0C2A20E5CB09F79409673DC /* Shalom.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = Shalom.wav; sourceTree = "<group>"; };
+		DD4DE43C19714775C4B135D7 /* OverviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewTests.swift; sourceTree = "<group>"; };
+		EAA35CD591579ACD31721E6D /* WeeklyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyView.swift; sourceTree = "<group>"; };
 		FA49F34450802E0B7F0EA289 /* ShabbosTimerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShabbosTimerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -118,17 +124,28 @@
 			isa = PBXGroup;
 			children = (
 				80CA14E66CD6FD4DC9C51DF4 /* Info.plist */,
+				0BA787B132657481E67B55E7 /* Reminders.swift */,
 				9ECB36AC5147E36C57F498CA /* ShabbosTimerApp.swift */,
 				99B0E13D7E020C5952E96934 /* Alarms */,
 				16854AACC69B6F6CA5245548 /* Audio */,
 				165D3E51D04ADF82E4B5ED29 /* Calendar */,
+				C3254C97F1C7586E65176CE7 /* Overview */,
 			);
 			path = ShabbosTimer;
+			sourceTree = "<group>";
+		};
+		C3254C97F1C7586E65176CE7 /* Overview */ = {
+			isa = PBXGroup;
+			children = (
+				EAA35CD591579ACD31721E6D /* WeeklyView.swift */,
+			);
+			path = Overview;
 			sourceTree = "<group>";
 		};
 		C640BBB8C9FBDF5E77C2E00E /* ShabbosTimerUITests */ = {
 			isa = PBXGroup;
 			children = (
+				DD4DE43C19714775C4B135D7 /* OverviewTests.swift */,
 			);
 			path = ShabbosTimerUITests;
 			sourceTree = "<group>";
@@ -241,6 +258,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				01DAF2D095797F4D73205CA0 /* OverviewTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -261,10 +279,12 @@
 			files = (
 				C1F9FEBB24117B702F706154 /* AlarmStore.swift in Sources */,
 				25520FD1D8D610657051A1FC /* Preview.swift in Sources */,
+				6434186FCF6A17AE37EE0627 /* Reminders.swift in Sources */,
 				6014248FDF5686E469DDF4B2 /* ShabbosTimerApp.swift in Sources */,
 				49A94C8C12609AAC8C6FAC51 /* Source.swift in Sources */,
 				930AE2FE38DF9488E47DEE52 /* SystemAlarm.swift in Sources */,
 				4A4307D8D218F965042C1FA1 /* WeekCache.swift in Sources */,
+				16202915A36C70E38C36C4B5 /* WeeklyView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
