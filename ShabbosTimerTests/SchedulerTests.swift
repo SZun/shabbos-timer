@@ -66,3 +66,16 @@ extension SchedulerTests {
         XCTAssertEqual(store.disable()?.count, 1)
     }
 }
+
+extension SchedulerTests {
+    @MainActor func testAutoSetupUnlessDeliberatelyDisabled() {
+        let settings = UserDefaults.standard
+        let saved = settings.object(forKey: "enabled")
+        defer { settings.set(saved, forKey: "enabled") }
+        settings.removeObject(forKey: "enabled")
+        let cache = WeekCache(url: URL.documentsDirectory.appendingPathComponent("test.json"))
+        XCTAssertTrue(Reminders(cache: cache, live: true).enabled)
+        settings.set(false, forKey: "enabled")
+        XCTAssertFalse(Reminders(cache: cache, live: true).enabled)
+    }
+}

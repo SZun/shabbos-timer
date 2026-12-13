@@ -20,15 +20,24 @@ import Observation
         self.cache = cache
         self.live = live
         if live {
-            enabled = UserDefaults.standard.bool(forKey: "enabled")
+            enabled = UserDefaults.standard.object(forKey: "enabled") as? Bool ?? true
             weeks = (try? cache.read(now: .now)) ?? []
         }
     }
 
-    func refresh(now: Date = .now, page: String? = nil) async {
+    func refresh(now: Date = .now, page: String? = nil, foreground: Bool = false) async {
         guard !busy else { return }
         busy = true
         defer { busy = false }
+        if live && enabled && foreground {
+            message = nil
+            if AlarmManager.shared.authorizationState == .notDetermined {
+                _ = try? await AlarmManager.shared.requestAuthorization()
+            }
+            if AlarmManager.shared.authorizationState != .authorized {
+                message = "Allow alarms for Shabbos Timer in Settings."
+            }
+        }
         do {
             let input: String
             if let page { input = page }
@@ -47,9 +56,9 @@ import Observation
         }
         weeks = (try? cache.read(now: now)) ?? []
         guard live else { return }
-        if enabled {
+        if enabled && AlarmManager.shared.authorizationState == .authorized {
             confirmed = await SystemAlarm.store.sync(weeks, now: Date())
-        }
+        } else { confirmed = [:] }
         let missing = weeks.contains { week in
             week.times.enumerated().contains { i, date in date > now && confirmed[week.id(for: i)] != date }
         }
