@@ -26,3 +26,18 @@ final class SchedulerTests: XCTestCase {
         XCTAssertEqual(calls, 6)
     }
 }
+
+extension SchedulerTests {
+    @MainActor func testRefreshKeepsDatesOnChallenge() async throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let model = Reminders(cache: WeekCache(url: url))
+        let now = Date(timeIntervalSince1970: 1797206400)
+        await model.refresh(now: now, page: CalendarTests.page)
+        XCTAssertEqual(model.weeks.count, 2)
+        XCTAssertFalse(model.stale)
+        await model.refresh(now: now, page: "Just a moment...")
+        XCTAssertTrue(model.stale)
+        XCTAssertEqual(model.weeks.count, 2)
+        XCTAssertTrue(model.confirmed.isEmpty)
+    }
+}
