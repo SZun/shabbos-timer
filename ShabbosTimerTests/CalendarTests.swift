@@ -36,3 +36,20 @@ extension CalendarTests {
         XCTAssertThrowsError(try Source.parse(page.replacingOccurrences(of: "60035", with: "60036")))
     }
 }
+
+extension CalendarTests {
+    func testRollAfterEndingPlaybackAndRetainOffline() throws {
+        let weeks = try Source.parse(page)
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let clock = weeks[0].candles.addingTimeInterval(-3600)
+        let cache = WeekCache(url: url)
+        try cache.merge(weeks, now: clock)
+        XCTAssertThrowsError(try cache.merge([], now: clock))
+        let current = try cache.read(now: clock)
+        XCTAssertEqual(current, weeks)
+        let start = weeks[0].times[1]
+        XCTAssertEqual(Week.refresh(current, now: clock), start.addingTimeInterval(30))
+        XCTAssertEqual(try cache.read(now: start).count, 2)
+        XCTAssertEqual(try cache.read(now: start.addingTimeInterval(30)), [weeks[1]])
+    }
+}
